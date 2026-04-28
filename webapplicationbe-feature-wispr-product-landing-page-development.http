@@ -1,0 +1,69 @@
+@hostAddress = http://localhost:5296
+
+### Get all products (landing page - no filters)
+GET {{hostAddress}}/api/Product
+Accept: application/json
+
+### Get all products with price filter
+GET {{hostAddress}}/api/Product?MinPrice=20&MaxPrice=40
+Accept: application/json
+
+### Get all products sorted by popularity
+GET {{hostAddress}}/api/Product?SortByPopularity=true
+Accept: application/json
+
+### Get all products sorted by price ascending
+GET {{hostAddress}}/api/Product?SortByPrice=asc
+Accept: application/json
+
+### Get all products sorted by price descending
+GET {{hostAddress}}/api/Product?SortByPrice=desc
+Accept: application/json
+
+### Get all products with pagination (lazy loading)
+GET {{hostAddress}}/api/Product?PageNumber=1&PageSize=3
+Accept: application/json
+
+### Get all products with combined filters
+GET {{hostAddress}}/api/Product?MinPrice=25&MaxPrice=45&SortByPopularity=true&PageNumber=1&PageSize=10
+Accept: application/json
+
+### Get product by ID
+GET {{hostAddress}}/api/Product/1
+Accept: application/json
+
+### Create a new product
+POST {{hostAddress}}/api/Product
+Content-Type: application/json
+
+{
+    "name": "Ocean Breeze Tee",
+    "description": "A refreshing ocean-themed T-shirt with cool blue tones.",
+    "imageUrl": "/images/ocean-breeze-tee.jpg",
+    "price": 32.99,
+    "isSizeSmallAvailable": true,
+    "isSizeMediumAvailable": true,
+    "isSizeLargeAvailable": false,
+    "popularityScore": 80,
+    "userId": "user-001"
+}
+
+### Update a product
+PUT {{hostAddress}}/api/Product/1
+Content-Type: application/json
+
+{
+    "name": "Classic Wave Tee - Updated",
+    "description": "An updated timeless wave-inspired T-shirt with a minimalist ocean design.",
+    "imageUrl": "/images/classic-wave-tee-v2.jpg",
+    "price": 31.99,
+    "isSizeSmallAvailable": true,
+    "isSizeMediumAvailable": true,
+    "isSizeLargeAvailable": true,
+    "popularityScore": 97,
+    "userId": "user-001"
+}
+
+### Delete a product
+DELETE {{hostAddress}}/api/Product/6
+Accept: application/json
